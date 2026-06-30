@@ -1,0 +1,101 @@
+{% extends 'sales/base.html' %}
+
+{% block title %}Sales Records - MVT SalesApp{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Sales Records</h2>
+        <p class="text-muted mb-0">Manage, filter, and view all registered transactions</p>
+    </div>
+    <div>
+        <a href="{% url 'sale_create' %}" class="btn btn-gradient rounded-3">
+            <i class="bi bi-plus-lg me-1"></i> Add Sale Record
+        </a>
+    </div>
+</div>
+
+<!-- Filters Card -->
+<div class="card card-custom border-0 p-3 mb-4">
+    <form method="GET" action="{% url 'sale_list' %}" class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label for="q" class="form-label fw-semibold text-secondary">Search Product</label>
+            <div class="input-group">
+                <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                <input type="text" name="q" id="q" value="{{ query }}" class="form-control border-start-0" placeholder="Search by product name...">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label for="category" class="form-label fw-semibold text-secondary">Category</label>
+            <select name="category" id="category" class="form-select">
+                <option value="">All Categories</option>
+                {% for cat in categories %}
+                    <option value="{{ cat }}" {% if category_filter == cat %}selected{% endif %}>{{ cat }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-dark w-100 py-2 rounded-3">
+                <i class="bi bi-funnel-fill me-1"></i> Filter
+            </button>
+            {% if query or category_filter %}
+                <a href="{% url 'sale_list' %}" class="btn btn-outline-secondary w-100 py-2 rounded-3">
+                    Clear
+                </a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+<!-- Data Table Card -->
+<div class="card card-custom border-0 overflow-hidden">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-custom table-hover table-striped align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="py-3 px-4">#</th>
+                        <th class="py-3">Product Name</th>
+                        <th class="py-3">Category</th>
+                        <th class="py-3 text-center">Quantity</th>
+                        <th class="py-3 text-end">Price</th>
+                        <th class="py-3 text-end">Total Revenue</th>
+                        <th class="py-3 text-center">Date</th>
+                        <th class="py-3 text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for sale in sales %}
+                        <tr>
+                            <td class="px-4 fw-semibold text-muted">{{ forloop.counter }}</td>
+                            <td class="fw-bold">{{ sale.product_name }}</td>
+                            <td><span class="badge bg-light text-dark border p-2">{{ sale.category }}</span></td>
+                            <td class="text-center">{{ sale.quantity }}</td>
+                            <td class="text-end">${{ sale.price|floatformat:2 }}</td>
+                            <td class="text-end fw-semibold text-primary">${{ sale.total_revenue|floatformat:2 }}</td>
+                            <td class="text-center">{{ sale.date|date:"Y-m-d" }}</td>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a href="{% url 'sale_update' sale.pk %}" class="btn btn-sm btn-outline-primary rounded-3 px-2 py-1" title="Edit">
+                                        <i class="bi bi-pencil-fill"></i>
+                                    </a>
+                                    <a href="{% url 'sale_delete' sale.pk %}" class="btn btn-sm btn-outline-danger rounded-3 px-2 py-1" title="Delete">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center py-5 text-muted">
+                                <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                                No sales records found.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

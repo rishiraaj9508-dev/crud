@@ -1,0 +1,59 @@
+{% extends 'sales/base.html' %}
+
+{% block title %}Delete Sale - MVT SalesApp{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 50vh;">
+    <div class="col-md-6 col-lg-5">
+        <div class="card card-custom border-0 p-4 shadow-lg text-center">
+            <div class="card-body">
+                <div class="d-inline-flex align-items-center justify-content-center bg-danger bg-opacity-10 text-danger rounded-circle mb-4" style="width: 70px; height: 70px;">
+                    <i class="bi bi-exclamation-octagon-fill fs-1"></i>
+                </div>
+                
+                <h3 class="fw-bold mb-2">Delete Sale Record?</h3>
+                <p class="text-muted mb-4">
+                    Are you sure you want to permanently delete the sale record for <strong>"{{ sale.product_name }}"</strong>?<br>
+                    This action cannot be undone.
+                </p>
+                
+                <!-- Display details of record to be deleted -->
+                <div class="bg-light p-3 rounded-3 mb-4 text-start small">
+                    <div class="row mb-1">
+                        <span class="col-4 text-secondary fw-semibold">Product:</span>
+                        <span class="col-8 fw-bold">{{ sale.product_name }}</span>
+                    </div>
+                    <div class="row mb-1">
+                        <span class="col-4 text-secondary fw-semibold">Category:</span>
+                        <span class="col-8">{{ sale.category }}</span>
+                    </div>
+                    <div class="row mb-1">
+                        <span class="col-4 text-secondary fw-semibold">Quantity:</span>
+                        <span class="col-8">{{ sale.quantity }}</span>
+                    </div>
+                    <div class="row mb-1">
+                        <span class="col-4 text-secondary fw-semibold">Total Revenue:</span>
+                        <span class="col-8 fw-bold text-danger">${{ sale.total_revenue|floatformat:2 }}</span>
+                    </div>
+                    <div class="row">
+                        <span class="col-4 text-secondary fw-semibold">Date:</span>
+                        <span class="col-8">{{ sale.date|date:"Y-m-d" }}</span>
+                    </div>
+                </div>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{% url 'sale_list' %}" class="btn btn-outline-secondary px-4 py-2 rounded-3">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-danger px-4 py-2 rounded-3">
+                            <i class="bi bi-trash3-fill me-1"></i> Delete Record
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

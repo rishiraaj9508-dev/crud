@@ -1,0 +1,27 @@
+STATUS: WORKING
+
+[Django Test Results]
+Found 6 test(s).
+Creating test database for alias 'default'...
+System check identified no issues (0 silenced).
+......
+----------------------------------------------------------------------
+Ran 6 tests in 1.658s
+
+OK
+Destroying test database for alias 'default'...
+
+[Development Server Status]
+Django version 4.2.7, using settings 'config.settings'
+Starting development server at http://127.0.0.1:8000/
+Development server is running successfully in the background.
+
+[Database Seeding]
+Clearing existing sales records...
+Creating new mock sales records...
+Successfully seeded 16 sales records!
+
+[Default Credentials]
+- Username: admin
+- Password: password123
+- Email: admin@example.com
